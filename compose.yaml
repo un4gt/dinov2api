@@ -1,0 +1,16 @@
+services:
+  dinov2api:
+    image: tumuer/dinov2api:0.1.1
+    restart: unless-stopped
+    environment:
+      NVAI_URL: ${NVAI_URL:-https://ai.api.nvidia.com/v1/cv/nvidia/nv-dinov2}
+      RUST_LOG: ${RUST_LOG:-info}
+    expose:
+      - "8080"
+    networks:
+      - shared
+
+networks:
+  shared:
+    external: true
+    name: new-api_default

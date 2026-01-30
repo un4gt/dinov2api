@@ -15,6 +15,3 @@ res = client.embeddings.create(
 )
 
 print(res.data[0].embedding[:30])
-
-
-client.completions
